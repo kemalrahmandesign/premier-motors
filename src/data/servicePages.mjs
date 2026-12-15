@@ -54,10 +54,10 @@ export const servicePages = [
     special: 'brakes',
     title: 'Brake Repair & Brake Service in Rockville, MD | Premier Motors',
     description:
-      'Brake repair in Rockville, MD: save $50 per axle on brake service, up to $100, with a free visual brake inspection. Pads, rotors, calipers. (301) 340-2130.',
+      'Brake repair in Rockville, MD: brake service for $50 per axle, save up to $100, with a free visual brake inspection. Pads, rotors, calipers. (301) 340-2130.',
     kicker: 'Brakes · Rockville, MD',
     h1: 'Brake Repair & Brake Service in Rockville, MD',
-    lede: 'Squealing, grinding or a soft pedal? We repair brakes on most cars, trucks, SUVs and work vans. Right now, save $50 per axle on brake service, up to $100, with a free visual brake inspection.',
+    lede: 'Squealing, grinding or a soft pedal? We repair brakes on most cars, trucks, SUVs and work vans. Right now, brake service is just $50 per axle (save up to $100), with a free visual brake inspection.',
     service: { name: 'Brake repair', serviceType: 'Brake repair', alt: ['Brake service', 'Brake shop', 'Brake job', 'Brake pad replacement', 'Rotor replacement', 'ABS repair'] },
     items: ['Brake pads and rotors', 'Brake calipers and brake lines', 'ABS diagnosis and repair', 'Brake fluid service', 'Shocks, struts and steering parts that affect stopping'],
     signsTitle: 'Signs your brakes need attention',
@@ -69,7 +69,7 @@ export const servicePages = [
       'The brake or ABS warning light is on',
     ],
     faq: [
-      ['Do you have a brake special?', 'Yes. Save $50 per axle on brake service, up to $100. It includes labor and a free visual brake inspection, is valid on most cars and expires January 31, 2027.'],
+      ['Do you have a brake special?', 'Yes. Brake service is $50 per axle, so you save up to $100. It includes labor and a free visual brake inspection, is valid on most cars and expires January 31, 2027.'],
       ['Is the brake inspection free?', 'Yes. We do a free visual brake inspection.'],
       ['How long does a brake job take?', 'Most common brake jobs are done the same day. Call or stop by for a free estimate.'],
       ['Do you warranty brake work?', 'Yes. Our repairs carry a 12-month / 12,000-mile warranty on parts and labor.'],

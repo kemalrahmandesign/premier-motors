@@ -30,7 +30,7 @@ const INDEX = [
     ['/windshield-glass/', 'Windshield & auto glass'], ['/body-shop/', 'Insurance claim repairs'],
   ]],
   ['Maintenance & more', [
-    ['/brake-repair/', 'Brake special: $50 off per axle'],
+    ['/brake-repair/', 'Brake special: $50 per axle'],
     ['/oil-change/', 'Oil change'], ['/car-maintenance/', 'Maintenance & tune-ups'], ['/maryland-state-inspection/', 'MD state inspection'],
     ['/tires/', 'Tires & wheel alignment'], ['/carmax-maxcare/', 'CarMax MaxCare warranty repairs'], ['/fleet-service/', 'Fleet & work van service'],
   ]],

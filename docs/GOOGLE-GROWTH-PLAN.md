@@ -51,7 +51,7 @@ Adding keywords like "Premier Motors Auto Repair Rockville" to the name breaks G
 | Towing | Towing available. Call us. |
 
 ### Products (Edit profile → Products). These are the only prices.
-- **Brake Service Special**: save $50 per axle, up to $100. Includes labor and a free visual brake inspection. Valid on most cars, expires Jan 31, 2027. Link: `/brake-repair/`
+- **Brake Service Special**: $50 per axle, save up to $100. Includes labor and a free visual brake inspection. Valid on most cars, expires Jan 31, 2027. Link: `/brake-repair/`
 - **Free Check Engine Light Scan**: we read the codes and explain them. Link: `/check-engine-light/`
 - **Maryland State Safety Inspection**: $99.95 (reg. $129.95). Link: `/maryland-state-inspection/`
 
@@ -63,7 +63,7 @@ Don't upload stock photos or AI images. Google prefers real photos and can remov
 ### Posts (Add update; one a week; each stays visible)
 Rotate these. Add a photo and a button (Call now / Book).
 
-1. **Brake special.** Save $50 per axle on brake service, up to $100, with a free visual brake inspection. Includes labor, valid on most cars, ends Jan 31, 2027. Call or stop by to schedule
+1. **Brake special.** Brake service for $50 per axle, save up to $100, with a free visual brake inspection. Includes labor, valid on most cars, ends Jan 31, 2027. Call or stop by to schedule
 1. **Free check engine light scan.** Light on? Stop by and we'll read the codes and tell you what they mean. → `/oil-change/`
 2. **MD inspection special.** Maryland State Safety Inspection, $99.95 (reg. $129.95). Walk-ins welcome, and repairs done in-house if you need them. → `/maryland-state-inspection/`
 3. **CarMax MaxCare.** Bought your car at CarMax? We accept all CarMax MaxCare coverage at our Rockville shop. Save on your deductible. Call (301) 340-2130 for details. → `/carmax-maxcare/`
