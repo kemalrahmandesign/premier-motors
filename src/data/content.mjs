@@ -143,7 +143,7 @@ export const faq = [
 
 // Pill options on the appointment form (customers can pick several). [value sent in the email, Spanish label]
 export const formServices = [
-  ['Oil change special', 'Especial de cambio de aceite'],
+  ['Oil change', 'Cambio de aceite'],
   ['MD state inspection', 'Inspección estatal de MD'],
   ['CarMax MaxCare', 'CarMax MaxCare'],
   ['Body work / collision', 'Carrocería / choque'],

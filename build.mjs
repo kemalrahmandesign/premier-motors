@@ -13,6 +13,9 @@ const site = JSON.parse(readFileSync(join(root, 'src/data/site.json'), 'utf8'));
 
 // Allow the live domain to be supplied at deploy time without editing the JSON.
 if (process.env.SITE_URL) site.siteUrl = process.env.SITE_URL;
+// Drop specials past their expiry date (main.js also hides them in the browser on the day they expire).
+const todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+site.specials = site.specials.filter((s) => !s.expires || s.expires >= todayET);
 const siteUrl = (site.siteUrl || '').replace(/\/$/, '');
 // BASE_PATH serves the site from a sub-folder (GitHub Pages preview: /premier-motors).
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
@@ -97,7 +100,7 @@ writeFileSync(
 - Languages: English, Spanish
 
 ## Current specials
-${site.specials.map((s) => `- ${s.title} (${s.detail}): $${s.price}, regular $${s.regular}`).join('\n')}
+${site.specials.map((s) => `- ${s.title}: ${s.detail}${s.price ? ` $${s.price}, regular $${s.regular}.` : ''}${s.fine ? ' ' + s.fine : ''}`).join('\n')}
 
 ## Pages
 ${list

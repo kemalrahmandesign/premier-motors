@@ -79,9 +79,9 @@ export function business(site) {
     makesOffer: site.specials.map((sp) => ({
       '@type': 'Offer',
       name: sp.title,
-      description: sp.detail,
-      price: sp.price,
-      priceCurrency: 'USD',
+      description: [sp.detail, sp.fine].filter(Boolean).join(' '),
+      ...(sp.price ? { price: sp.price, priceCurrency: 'USD' } : sp.free ? { price: '0', priceCurrency: 'USD' } : {}),
+      ...(sp.expires ? { validThrough: sp.expires } : {}),
       ...(b ? { url: b + sp.url } : {}),
       itemOffered: { '@type': 'Service', name: sp.title },
     })),

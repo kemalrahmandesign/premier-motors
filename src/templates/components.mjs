@@ -2,7 +2,7 @@
 import { esc, icon, addressLine } from './layout.mjs';
 import * as C from '../data/content.mjs';
 
-const SVC_LINKS = {"maintenance": [["/oil-change/", "Oil change special"], ["/car-maintenance/", "Maintenance &amp; tune-ups"], ["/maryland-state-inspection/", "MD inspection"]], "brakes": [["/brake-repair/", "Brake repair"], ["/suspension-steering/", "Suspension &amp; steering"], ["/tires/", "Alignment"]], "engine": [["/check-engine-light/", "Check engine light"], ["/engine-repair/", "Engine repair"], ["/car-battery-electrical/", "Battery &amp; electrical"], ["/radiator-cooling-system/", "Radiator &amp; cooling"]], "transmission": [["/transmission-repair/", "Transmission repair"], ["/exhaust-muffler/", "Muffler &amp; exhaust"], ["/emissions-repair/", "Emissions repair"]], "tires": [["/tires/", "Tires &amp; alignment"]], "ac": [["/ac-repair/", "A/C repair"]], "towing": []};
+const SVC_LINKS = {"maintenance": [["/oil-change/", "Oil change"], ["/car-maintenance/", "Maintenance &amp; tune-ups"], ["/maryland-state-inspection/", "MD inspection"]], "brakes": [["/brake-repair/", "Brake repair"], ["/suspension-steering/", "Suspension &amp; steering"], ["/tires/", "Alignment"]], "engine": [["/check-engine-light/", "Check engine light"], ["/engine-repair/", "Engine repair"], ["/car-battery-electrical/", "Battery &amp; electrical"], ["/radiator-cooling-system/", "Radiator &amp; cooling"]], "transmission": [["/transmission-repair/", "Transmission repair"], ["/exhaust-muffler/", "Muffler &amp; exhaust"], ["/emissions-repair/", "Emissions repair"]], "tires": [["/tires/", "Tires &amp; alignment"]], "ac": [["/ac-repair/", "A/C repair"]], "towing": []};
 
 const head = ({ eyebrow, title, accent = '', text = '', center = false, light = false, h = 'h2', id = '' }) => `
     <div class="section-head${center ? ' center' : ''}" data-reveal>
@@ -98,18 +98,27 @@ export function stats() {
 
 export function specialCard(site, sp, lang = 'en', i = 0) {
   const es = lang === 'es';
-  const [d, c] = sp.price.split('.');
-  return `<article class="special" data-reveal style="--rd:${i * 120}ms">
+  const note = es ? sp.amountNoteEs : sp.amountNote;
+  let price;
+  if (sp.price) {
+    const [d, c] = sp.price.split('.');
+    price = `<div class="special-price" aria-label="${es ? 'Precio especial' : 'Special price'} $${sp.price}, ${es ? 'precio regular' : 'regular price'} $${sp.regular}">
+        <span class="amt"><sup>$</sup>${d}${c ? `<sup>.${c}</sup>` : ''}</span>
+        <span class="reg">${es ? 'Reg.' : 'Reg.'} <s>$${esc(sp.regular)}</s></span>
+      </div>`;
+  } else if (sp.free) {
+    price = `<div class="special-price"><span class="amt amt--word">${es ? 'Gratis' : 'Free'}</span><span class="reg">${esc(note || '')}</span></div>`;
+  } else {
+    price = `<div class="special-price" aria-label="$${sp.amount} ${esc(note || '')}"><span class="amt"><sup>$</sup>${esc(sp.amount)}</span><span class="reg">${esc(note || '')}</span></div>`;
+  }
+  return `<article class="special" data-reveal style="--rd:${i * 120}ms"${sp.expires ? ` data-expires="${sp.expires}"` : ''}>
       <div class="special-top">
         <span class="special-save">${esc(es ? sp.saveEs : sp.save)}</span>
         <span class="special-tag">${icon('tag')}${es ? 'Especial' : 'Special'}</span>
       </div>
       <h3>${esc(es ? sp.titleEs : sp.title)}</h3>
       <p class="special-detail">${esc(es ? sp.detailEs : sp.detail)}</p>
-      <div class="special-price" aria-label="${es ? 'Precio especial' : 'Special price'} $${sp.price}, ${es ? 'precio regular' : 'regular price'} $${sp.regular}">
-        <span class="amt"><sup>$</sup>${d}${c ? `<sup>.${c}</sup>` : ''}</span>
-        <span class="reg">${es ? 'Reg.' : 'Reg.'} <s>$${esc(sp.regular)}</s></span>
-      </div>
+      ${price}
       ${sp.fine ? `<p class="special-fine">${esc(es ? sp.fineEs : sp.fine)}</p>` : ''}
       <div class="special-actions">
         <a class="btn btn--primary" href="${es ? '#contacto' : '/#contact'}" data-appt data-service="${esc(sp.formService || '')}" data-special="${esc(sp.title)}">${icon('calendar')}${es ? 'Reservar este especial' : 'Book this special'}</a>
@@ -125,7 +134,7 @@ export function specials(site, lang = 'en') {
     ${head(
       es
         ? { eyebrow: 'Especiales de temporada', title: 'Especiales que valen la visita.', accent: 'especiales', center: true }
-        : { eyebrow: 'Current specials', title: 'Specials worth the drive.', accent: 'specials', center: true, text: 'Two of our most popular services at prices that make it easy to come in.' },
+        : { eyebrow: 'Current specials', title: 'Specials worth the drive.', accent: 'specials', center: true, text: 'Brakes, a free check engine light scan and your Maryland inspection, at prices that make it easy to come in.' },
     )}
     <div class="special-grid">
     ${site.specials.map((sp, i) => specialCard(site, sp, lang, i)).join('\n    ')}

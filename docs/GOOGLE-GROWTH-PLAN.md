@@ -51,7 +51,8 @@ Adding keywords like "Premier Motors Auto Repair Rockville" to the name breaks G
 | Towing | Towing available. Call us. |
 
 ### Products (Edit profile → Products). These are the only prices.
-- **Oil Change + Filter + Tire Rotation**: $49.99 (reg. $120). Up to 5 qt full synthetic. Link: `/oil-change/`
+- **Brake Service Special**: save $50 per axle, up to $100. Includes labor and a free visual brake inspection. Valid on most cars, expires Jan 31, 2027. Link: `/brake-repair/`
+- **Free Check Engine Light Scan**: we read the codes and explain them. Link: `/check-engine-light/`
 - **Maryland State Safety Inspection**: $99.95 (reg. $129.95). Link: `/maryland-state-inspection/`
 
 ### Photos (biggest easy win after reviews)
@@ -62,7 +63,8 @@ Don't upload stock photos or AI images. Google prefers real photos and can remov
 ### Posts (Add update; one a week; each stays visible)
 Rotate these. Add a photo and a button (Call now / Book).
 
-1. **Oil change special.** $49.99 oil change, filter and tire rotation with up to 5 qt full synthetic (reg. $120). Call or stop by to schedule. Specials subject to change. → `/oil-change/`
+1. **Brake special.** Save $50 per axle on brake service, up to $100, with a free visual brake inspection. Includes labor, valid on most cars, ends Jan 31, 2027. Call or stop by to schedule
+1. **Free check engine light scan.** Light on? Stop by and we'll read the codes and tell you what they mean. → `/oil-change/`
 2. **MD inspection special.** Maryland State Safety Inspection, $99.95 (reg. $129.95). Walk-ins welcome, and repairs done in-house if you need them. → `/maryland-state-inspection/`
 3. **CarMax MaxCare.** Bought your car at CarMax? We accept all CarMax MaxCare coverage at our Rockville shop. Save on your deductible. Call (301) 340-2130 for details. → `/carmax-maxcare/`
 4. **Insurance & collision.** We work with all insurance companies. Save on your deductible: up to $500. Call for details. Free estimates on body work. → `/body-shop/`
@@ -138,7 +140,7 @@ Look up any old listings under a previous phone number or address and fix or rem
 
 ## 6. Optional paid boost (fastest way to get calls while organic grows)
 - **Google Local Services Ads**: check whether auto repair is eligible in Rockville. You pay per lead and get the "Google Screened" badge.
-- **Google Ads (search)**, small budget, tightly local (5–8 mi radius), during shop hours. Ad groups: *body shop / collision*, *MD inspection*, *oil change special*, *CarMax MaxCare repair shop*.
+- **Google Ads (search)**, small budget, tightly local (5–8 mi radius), during shop hours. Ad groups: *body shop / collision*, *MD inspection*, *brake special*, *free check engine light*, *CarMax MaxCare repair shop*.
   - CarMax is a trademark. Using it as a **keyword** is generally fine. Using "CarMax" in **ad text** can be restricted, so write ads like "Extended warranty repairs · MaxCare accepted" and check Google's trademark policy.
 
 ---

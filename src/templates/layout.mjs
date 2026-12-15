@@ -164,7 +164,7 @@ function footer(site, lang) {
         <a href="/body-shop/">${es ? 'Carrocería y colisión' : 'Body shop & collision'}</a>
         <a href="/auto-repair/">${es ? 'Reparación mecánica' : 'Auto repair services'}</a>
         <a href="/maryland-state-inspection/">${es ? 'Inspección estatal de MD' : 'MD state inspection'}</a>
-        <a href="/oil-change/">${es ? 'Cambio de aceite' : 'Oil change special'}</a>
+        <a href="/oil-change/">${es ? 'Cambio de aceite' : 'Oil change'}</a>
         <a href="/carmax-maxcare/">CarMax MaxCare</a>
         <a href="/brake-repair/">${es ? 'Frenos' : 'Brake repair'}</a>
         <a href="/check-engine-light/">${es ? 'Luz de check engine' : 'Check engine light'}</a>

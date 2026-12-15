@@ -20,7 +20,7 @@ export const related = (slugs, title = 'Related services') => `<section class="s
 // Homepage index of every service page. Anchor text uses the words people actually search.
 const INDEX = [
   ['Car repair', [
-    ['/auto-repair/', 'Car & auto repair'], ['/brake-repair/', 'Brake repair & brake service'], ['/check-engine-light/', 'Check engine light & diagnostics'],
+    ['/auto-repair/', 'Car & auto repair'], ['/brake-repair/', 'Brake repair & brake service'], ['/check-engine-light/', 'Free check engine light scan'],
     ['/engine-repair/', 'Engine repair'], ['/transmission-repair/', 'Transmission & clutch repair'], ['/suspension-steering/', 'Suspension, steering & shocks'],
     ['/car-battery-electrical/', 'Battery, alternator & starter'], ['/radiator-cooling-system/', 'Radiator & overheating'], ['/ac-repair/', 'Car A/C repair & recharge'],
     ['/exhaust-muffler/', 'Muffler & exhaust'], ['/emissions-repair/', 'Emissions repair (VEIP)'],
@@ -30,7 +30,8 @@ const INDEX = [
     ['/windshield-glass/', 'Windshield & auto glass'], ['/body-shop/', 'Insurance claim repairs'],
   ]],
   ['Maintenance & more', [
-    ['/oil-change/', 'Cheap oil change special'], ['/car-maintenance/', 'Maintenance & tune-ups'], ['/maryland-state-inspection/', 'MD state inspection'],
+    ['/brake-repair/', 'Brake special: $50 off per axle'],
+    ['/oil-change/', 'Oil change'], ['/car-maintenance/', 'Maintenance & tune-ups'], ['/maryland-state-inspection/', 'MD state inspection'],
     ['/tires/', 'Tires & wheel alignment'], ['/carmax-maxcare/', 'CarMax MaxCare warranty repairs'], ['/fleet-service/', 'Fleet & work van service'],
   ]],
 ];
@@ -46,6 +47,7 @@ const serviceIndex = () => `<section class="section section--tight svc-index">
 function servicePage(site, biz, p) {
   const parent = p.group === 'body' ? ['/body-shop/', 'Body Shop'] : p.group === 'insurance' ? null : ['/auto-repair/', 'Repair Services'];
   const crumbs = [['/', 'Home'], ...(parent ? [parent] : []), ['', p.label]];
+  const spc = p.special && site.specials.find((x) => x.id === p.special);
   const side =
     p.group === 'insurance'
       ? `<div class="ins-stack"><div class="ins-card ins-card--gold">
@@ -55,6 +57,8 @@ function servicePage(site, biz, p) {
           <p class="ins-strong">Save on your deductible.</p>
           <a class="ins-call" href="tel:${site.phoneE164}" data-tel>${icon('phone')}Call for details.</a>
         </div></div>`
+      : spc
+      ? `<div class="special-solo">${X.specialCard(site, spc)}<p class="specials-note">${esc(site.specialsNote)}</p></div>`
       : `<div class="side-card">
           <h2>What we handle</h2>
           <ul class="checks">${p.items.map((x) => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
@@ -139,7 +143,7 @@ export default function pages(site) {
       out: 'index.html',
       title: 'Car Repair & Body Shop in Rockville, MD | Premier Motors',
       description:
-        'Trusted car repair & body shop in Rockville, MD since 2003. $49.99 oil change, MD inspections, all insurance & CarMax MaxCare. Call (301) 340-2130.',
+        'Car repair & body shop in Rockville, MD since 2003. Brake special, free check engine light scan, MD inspections, CarMax MaxCare. Call (301) 340-2130.',
       alternates: [['en', '/'], ['es', '/es/'], ['x-default', '/']],
       priority: '1.0',
       schema: [biz, S.website(site), S.faqPage()],
@@ -296,59 +300,6 @@ export default function pages(site) {
           ]),
           X.faq(f, 'State inspection questions.'),
           related(['brake-repair', 'tires', 'windshield-glass', 'check-engine-light']),
-          ctaBand(site),
-        ].join('\n\n'),
-      };
-    })(),
-
-    // ---------------------------------------------------------------- Oil change
-    (() => {
-      const sp = site.specials.find((s) => s.id === 'oil');
-      const f = [
-        ['How much is an oil change in Rockville at Premier Motors?', `Our oil change special is $${sp.price} (regular $${sp.regular}) and includes up to 5 quarts of full synthetic oil, a new oil filter and a tire rotation. Specials are subject to change. Call ${site.phone} for details.`],
-        [`Does the $${sp.price} oil change special fit my car?`, 'It fits most cars, SUVs and light trucks. Some European, luxury and hard-to-service vehicles aren’t eligible for the special. Call us with your year, make and model and we’ll confirm, or tell you the price for your vehicle.'],
-        ['Do I need a coupon?', 'No. Just ask for the oil change special when you call, stop by or request an appointment online.'],
-        ['Is it really full synthetic oil?', 'Yes. The special includes up to 5 quarts of full synthetic oil and a new oil filter, plus a tire rotation in the same visit.'],
-        ['Do you do conventional oil changes too?', 'Yes. We do conventional and synthetic oil changes, plus scheduled maintenance at 30k, 60k and 90k miles.'],
-        ['Do I need an appointment?', 'Appointments and walk-ins are both welcome. Most oil changes are done the same day.'],
-      ];
-      return {
-        path: '/oil-change/',
-        out: 'oil-change/index.html',
-        title: `$${sp.price} Oil Change in Rockville, MD | Synthetic Oil Special`,
-        description: `Affordable oil change in Rockville, MD: $${sp.price} for up to 5 qt full synthetic, new filter and tire rotation (reg. $${sp.regular}). Most vehicles. Call (301) 340-2130.`,
-        priority: '0.9',
-        schema: [
-          biz,
-          S.service(site, {
-            name: 'Oil Change + Filter + Tire Rotation',
-            alt: ['Oil change', 'Cheap oil change', 'Discount oil change', 'Synthetic oil change', 'Oil and filter change', 'Lube service'],
-            serviceType: 'Oil change',
-            description: `Discount full synthetic oil change special in Rockville, MD: up to 5 quarts of full synthetic oil, new filter and tire rotation. ${sp.fine}`,
-            path: '/oil-change/',
-            offer: sp,
-          }),
-          S.breadcrumbs(site, [['/', 'Home'], ['/oil-change/', 'Oil Change Special']]),
-          S.faqPage(f),
-        ],
-        body: [
-          X.pageHero({
-            crumbs: [['/', 'Home'], ['', 'Oil Change Special']],
-            kicker: 'Oil change special · Rockville, MD',
-            h1: `$${sp.price} Oil Change Special in Rockville, MD`,
-            lede: `Looking for a cheap oil change that doesn’t cut corners? Get up to 5 quarts of full synthetic oil, a new filter and a tire rotation for $${sp.price}, a $${sp.regular} value, at an honest local shop that’s been in Rockville since 2003.`,
-            actions: apptBtn('Book this special', 'Oil change special') + callBtn(site),
-            side: `<div class="special-solo">${X.specialCard(site, sp)}<p class="specials-note">${esc(site.specialsNote)}</p></div>`,
-          }),
-          X.photoBand('board', 'Oil &amp; filter, 30K / 60K / 90K service and more'),
-          prose([
-            { icon: 'oil', title: 'Full synthetic, not the cheap stuff', paras: ['Up to 5 quarts of full synthetic oil and a new oil filter. It’s a discount price on a quality oil change, not a stripped-down one.'] },
-            { icon: 'tire', title: 'Tire rotation included', paras: ['We rotate your tires in the same visit to help them wear evenly and last longer.'] },
-            { icon: 'car', title: 'Fits most vehicles', paras: [sp.fine] },
-            { icon: 'clipboard', title: 'Scheduled maintenance', paras: ['Coming up on 30k, 60k or 90k miles? We handle scheduled maintenance, fluids, filters, belts and tune-ups too.'] },
-          ]),
-          X.faq(f, 'Oil change questions.'),
-          related(['tires', 'brake-repair', 'maryland-state-inspection', 'auto-repair']),
           ctaBand(site),
         ].join('\n\n'),
       };

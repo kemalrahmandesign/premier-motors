@@ -338,6 +338,12 @@
   initMotion();
   initScrollUI();
   initStatus();
+  // Hide specials past their expiry date (end of day, shop time).
+  try {
+    var todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    document.querySelectorAll('[data-expires]').forEach(function (el) { if (el.getAttribute('data-expires') < todayET) el.remove(); });
+  } catch (e) {}
+
   initForm();
   initReviews();
 })();
