@@ -134,7 +134,7 @@ export function specials(site, lang = 'en') {
     ${head(
       es
         ? { eyebrow: 'Especiales de temporada', title: 'Especiales que valen la visita.', accent: 'especiales', center: true }
-        : { eyebrow: 'Current specials', title: 'Specials worth the drive.', accent: 'specials', center: true, text: 'Brakes, a free check engine light scan and your Maryland inspection, at prices that make it easy to come in.' },
+        : { eyebrow: 'Current specials', title: 'Specials worth the drive.', accent: 'specials', center: true, text: 'Brakes, a free check engine light diagnosis and your Maryland inspection, at prices that make it easy to come in.' },
     )}
     <div class="special-grid">
     ${site.specials.map((sp, i) => specialCard(site, sp, lang, i)).join('\n    ')}

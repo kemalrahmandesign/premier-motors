@@ -20,7 +20,7 @@ export const related = (slugs, title = 'Related services') => `<section class="s
 // Homepage index of every service page. Anchor text uses the words people actually search.
 const INDEX = [
   ['Car repair', [
-    ['/auto-repair/', 'Car & auto repair'], ['/brake-repair/', 'Brake repair & brake service'], ['/check-engine-light/', 'Free check engine light scan'],
+    ['/auto-repair/', 'Car & auto repair'], ['/brake-repair/', 'Brake repair & brake service'], ['/check-engine-light/', 'Free check engine light diagnosis'],
     ['/engine-repair/', 'Engine repair'], ['/transmission-repair/', 'Transmission & clutch repair'], ['/suspension-steering/', 'Suspension, steering & shocks'],
     ['/car-battery-electrical/', 'Battery, alternator & starter'], ['/radiator-cooling-system/', 'Radiator & overheating'], ['/ac-repair/', 'Car A/C repair & recharge'],
     ['/exhaust-muffler/', 'Muffler & exhaust'], ['/emissions-repair/', 'Emissions repair (VEIP)'],
@@ -30,7 +30,7 @@ const INDEX = [
     ['/windshield-glass/', 'Windshield & auto glass'], ['/body-shop/', 'Insurance claim repairs'],
   ]],
   ['Maintenance & more', [
-    ['/brake-repair/', 'Brake special: $50 per axle'],
+    ['/brake-repair/', 'Brake special: save $50 per axle'],
     ['/oil-change/', 'Oil change'], ['/car-maintenance/', 'Maintenance & tune-ups'], ['/maryland-state-inspection/', 'MD state inspection'],
     ['/tires/', 'Tires & wheel alignment'], ['/carmax-maxcare/', 'CarMax MaxCare warranty repairs'], ['/fleet-service/', 'Fleet & work van service'],
   ]],
@@ -143,7 +143,7 @@ export default function pages(site) {
       out: 'index.html',
       title: 'Car Repair & Body Shop in Rockville, MD | Premier Motors',
       description:
-        'Car repair & body shop in Rockville, MD since 2003. Brake special, free check engine light scan, MD inspections, CarMax MaxCare. Call (301) 340-2130.',
+        'Car repair & body shop in Rockville, MD since 2003. Brake special, free check engine diagnosis, MD inspections, CarMax MaxCare. Call (301) 340-2130.',
       alternates: [['en', '/'], ['es', '/es/'], ['x-default', '/']],
       priority: '1.0',
       schema: [biz, S.website(site), S.faqPage()],
