@@ -2,7 +2,14 @@
 import { esc, icon, addressLine } from './layout.mjs';
 import * as C from '../data/content.mjs';
 
-const SVC_LINKS = {"maintenance": [["/oil-change/", "Oil change"], ["/car-maintenance/", "Maintenance &amp; tune-ups"], ["/maryland-state-inspection/", "MD inspection"]], "brakes": [["/brake-repair/", "Brake repair"], ["/suspension-steering/", "Suspension &amp; steering"], ["/tires/", "Alignment"]], "engine": [["/check-engine-light/", "Check engine light"], ["/engine-repair/", "Engine repair"], ["/car-battery-electrical/", "Battery &amp; electrical"], ["/radiator-cooling-system/", "Radiator &amp; cooling"]], "transmission": [["/transmission-repair/", "Transmission repair"], ["/exhaust-muffler/", "Muffler &amp; exhaust"], ["/emissions-repair/", "Emissions repair"]], "tires": [["/tires/", "Tires &amp; alignment"]], "ac": [["/ac-repair/", "A/C repair"]], "towing": []};
+const SVC_LINKS = {
+  maintenance: [['/oil-change/', 'Oil change &amp; maintenance'], ['/maryland-state-inspection/', 'MD inspection']],
+  brakes: [['/brake-repair/', 'Brake repair'], ['/tires/#suspension', 'Suspension &amp; steering']],
+  engine: [['/check-engine-light/', 'Check engine light'], ['/engine-repair/', 'Engine &amp; cooling'], ['/auto-repair/#electrical', 'Battery &amp; electrical']],
+  transmission: [['/transmission-repair/', 'Transmission repair'], ['/check-engine-light/#emissions', 'Emissions &amp; exhaust']],
+  tires: [['/tires/', 'Tires &amp; alignment']],
+  ac: [['/ac-repair/', 'A/C repair']],
+};
 
 const head = ({ eyebrow, title, accent = '', text = '', center = false, light = false, h = 'h2', id = '' }) => `
     <div class="section-head${center ? ' center' : ''}" data-reveal>
@@ -174,7 +181,7 @@ export function bodyWork(site, { h = 'h2', withLink = true } = {}) {
       <ul class="bw-list">
         ${C.bodyWork
           .map(
-            (b, i) => `<li data-reveal style="--rd:${i * 80}ms"><span class="bw-ic">${icon(b.icon)}</span><div><h3><a href="${{ collision: '/body-shop/', dent: '/dent-repair/', paint: '/auto-painting/', glass: '/windshield-glass/' }[b.icon]}">${b.title}</a></h3><p>${b.text}</p></div></li>`,
+            (b, i) => `<li data-reveal style="--rd:${i * 80}ms"><span class="bw-ic">${icon(b.icon)}</span><div><h3><a href="${{ collision: '/body-shop/#collision', dent: '/body-shop/#dents', paint: '/body-shop/#paint', glass: '/body-shop/#glass' }[b.icon]}">${b.title}</a></h3><p>${b.text}</p></div></li>`,
           )
           .join('\n        ')}
       </ul>
@@ -279,19 +286,21 @@ export function reviews(site) {
     : manual.length
       ? `<div class="rev-grid">${manual.map(reviewCard).join('\n      ')}</div>`
       : '';
-  return `<section class="section reviews light" id="reviews">
+  // No reviews loaded yet: just point to Google, don't promise reviews the page doesn't show.
+  const hasReviews = Boolean(widget || grid);
+  return `<section class="section ${hasReviews ? '' : 'section--tight '}reviews light" id="reviews">
   <div class="wrap">
-    ${head({ eyebrow: 'Google reviews', title: 'Hear it from our customers.', accent: 'customers', center: true, light: true, text: 'Real reviews from Rockville drivers, straight from Google.' })}
+    ${hasReviews ? head({ eyebrow: 'Google reviews', title: 'Hear it from our customers.', accent: 'customers', center: true, light: true }) : ''}
     ${widget}
     ${grid}
     <div class="rev-cta" data-reveal>
       <div class="rev-g">${icon('google')}</div>
       <div class="rev-copy">
-        <h3>${grid ? 'Read more on Google' : 'See our reviews on Google'}</h3>
-        <p>Read what customers say about Premier Motors, or share your own experience. Your review helps neighbors find an honest shop.</p>
+        ${hasReviews ? '<h3>Read more on Google</h3>' : '<h2>Find us on Google</h2>'}
+        <p>${hasReviews ? 'See every review on our Google listing, or share your own experience.' : 'See our listing and reviews on Google Maps. Been in already? Tell others how it went.'}</p>
       </div>
       <div class="rev-actions">
-        <a class="btn btn--dark" href="${site.googleMapsUrl}" target="_blank" rel="noopener" data-rev-all>${icon('star')}Read our Google reviews</a>
+        <a class="btn btn--dark" href="${site.googleMapsUrl}" target="_blank" rel="noopener" data-rev-all>${icon('star')}${hasReviews ? 'All Google reviews' : 'Open Google Maps'}</a>
         <a class="btn btn--outline-dark" href="/review/">Leave a review</a>
       </div>
     </div>
@@ -329,6 +338,7 @@ export function fleet(site) {
         <span class="eyebrow">Fleet &amp; business vehicles</span>
         <h2>24 years keeping work vehicles on the road.</h2>
         <p>With 24 years of fleet experience, we know how to keep work vehicles running and on schedule. Contractors, delivery vans, company cars: call us to set up service for your business.</p>
+        <a class="text-link" href="/fleet-service/">Vehicles and services ${icon('arrow-right')}</a>
       </div>
       <a class="btn btn--primary btn--lg" href="tel:${site.phoneE164}" data-tel>${icon('phone')}<span>Call ${esc(site.phone)}</span></a>
     </div>
@@ -476,6 +486,23 @@ export function photoBand(key, caption = '') {
       <span class="frame-grade" aria-hidden="true"></span>
       ${caption ? `<figcaption>${caption}</figcaption>` : ''}
     </figure>
+  </div>
+</section>`;
+}
+
+// Detail rows for related work that lives on this page instead of on its own page. `id` is the link / redirect anchor.
+export function topics(items) {
+  return `<section class="section section--tight prose-sec">
+  <div class="wrap topics">
+    ${items
+      .map(
+        (t) => `<div class="topic" id="${t.id}" data-reveal>
+      <div class="svc-ic">${icon(t.icon)}</div>
+      <div><h2>${esc(t.title)}</h2><p>${esc(t.text)}</p></div>
+      <ul class="checks">${t.points.map((x) => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
+    </div>`,
+      )
+      .join('\n    ')}
   </div>
 </section>`;
 }

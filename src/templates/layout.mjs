@@ -155,7 +155,7 @@ function footer(site, lang) {
         <a class="foot-brand" href="${es ? '/es/' : '/'}"><img src="/assets/img/logo-full.webp" alt="Premier Motors LLC" width="1098" height="533"></a>
         <p class="foot-about">${es
           ? 'Taller mecánico, hojalatería y pintura en Rockville, MD desde 2003. Servicio honesto en cada trabajo.'
-          : 'Car repair, auto mechanic and body shop in Rockville, MD since 2003. Service and honesty on every job.'}</p>
+          : 'Independent auto repair and body shop in Rockville, MD since 2003. Service and honesty on every job.'}</p>
         ${social ? `<div class="foot-socials">${social}</div>` : ''}
       </div>
       <div class="foot-col foot-col--svc">
@@ -164,23 +164,14 @@ function footer(site, lang) {
         <a href="/body-shop/">${es ? 'Carrocería y colisión' : 'Body shop & collision'}</a>
         <a href="/auto-repair/">${es ? 'Reparación mecánica' : 'Auto repair services'}</a>
         <a href="/maryland-state-inspection/">${es ? 'Inspección estatal de MD' : 'MD state inspection'}</a>
-        <a href="/oil-change/">${es ? 'Cambio de aceite' : 'Oil change'}</a>
+        <a href="/oil-change/">${es ? 'Aceite y mantenimiento' : 'Oil change & maintenance'}</a>
         <a href="/carmax-maxcare/">CarMax MaxCare</a>
         <a href="/brake-repair/">${es ? 'Frenos' : 'Brake repair'}</a>
-        <a href="/check-engine-light/">${es ? 'Luz de check engine' : 'Check engine light'}</a>
-        <a href="/engine-repair/">${es ? 'Motor' : 'Engine repair'}</a>
+        <a href="/check-engine-light/">${es ? 'Check engine y emisiones' : 'Check engine & emissions'}</a>
+        <a href="/engine-repair/">${es ? 'Motor y enfriamiento' : 'Engine & cooling'}</a>
         <a href="/transmission-repair/">${es ? 'Transmisión' : 'Transmission repair'}</a>
-        <a href="/suspension-steering/">${es ? 'Suspensión y dirección' : 'Suspension & steering'}</a>
-        <a href="/car-battery-electrical/">${es ? 'Batería y eléctrico' : 'Battery & electrical'}</a>
-        <a href="/radiator-cooling-system/">${es ? 'Radiador' : 'Radiator & cooling'}</a>
-        <a href="/exhaust-muffler/">${es ? 'Mofles y escape' : 'Muffler & exhaust'}</a>
-        <a href="/emissions-repair/">${es ? 'Emisiones (VEIP)' : 'Emissions repair'}</a>
-        <a href="/car-maintenance/">${es ? 'Mantenimiento' : 'Maintenance & tune-ups'}</a>
         <a href="/ac-repair/">${es ? 'Aire acondicionado' : 'A/C repair'}</a>
-        <a href="/tires/">${es ? 'Llantas y alineación' : 'Tires & alignment'}</a>
-        <a href="/auto-painting/">${es ? 'Pintura' : 'Auto painting'}</a>
-        <a href="/dent-repair/">${es ? 'Abolladuras' : 'Dent repair'}</a>
-        <a href="/windshield-glass/">${es ? 'Parabrisas' : 'Windshield & glass'}</a>
+        <a href="/tires/">${es ? 'Llantas y suspensión' : 'Tires & suspension'}</a>
         <a href="/fleet-service/">${es ? 'Flotas y empresas' : 'Fleet & work vans'}</a>
       </div>
       <div class="foot-col">

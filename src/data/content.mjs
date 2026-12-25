@@ -9,6 +9,20 @@ export const bodyWork = [
   { icon: 'glass', title: 'Windshield & glass', text: 'Cracked windshields and broken glass replaced.' },
 ];
 
+// Sections on /body-shop/ and /auto-repair/ (see X.topics).
+export const bodyTopics = [
+  { id: 'collision', icon: 'collision', title: 'Collision repair', text: 'From minor scrapes to major collision damage, repaired right and returned looking like it should. We work with your insurance company along the way.', points: ['Body work and collision repair', 'Bumper and fender damage', 'Mechanical repairs in the same shop'] },
+  { id: 'dents', icon: 'dent', title: 'Dents and scratches', text: 'Bring it by for a free estimate, even if it’s one door ding.', points: ['Door dings and parking-lot dents', 'Hail damage', 'Creases along body lines'] },
+  { id: 'paint', icon: 'paint', title: 'Auto painting', text: 'Panel refinishing and paint work matched to your vehicle, on its own or as part of a collision repair.', points: ['Deep scratches and scrapes', 'Peeling or faded clear coat', 'Rust spots starting to bubble through'] },
+  { id: 'glass', icon: 'glass', title: 'Windshield and glass', text: 'A crack that’s spreading or sits in the driver’s line of sight shouldn’t wait.', points: ['Windshield replacement', 'Side and rear windows', 'Glass damaged in a collision'] },
+];
+
+export const electricalTopic = {
+  id: 'electrical', icon: 'bolt', title: 'Car won’t start? Battery, starter and electrical',
+  text: 'It could be the battery, the starter or the alternator. We test the battery and charging system to find the cause before replacing parts. If it won’t move, towing is available.',
+  points: ['Battery testing and replacement', 'Alternator and starter repair', 'Wiring and electrical diagnosis', 'Power windows, headlights and bulbs'],
+};
+
 export const insurance = [
   {
     title: 'All insurance accepted',

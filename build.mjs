@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { layout } from './src/templates/layout.mjs';
 import pages from './src/pages.mjs';
+import { merged } from './src/data/servicePages.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
@@ -38,6 +39,27 @@ for (const page of list) {
   console.log('  ✓', page.path);
 }
 
+// Old URLs of merged pages. GitHub Pages can't send a 301, so each gets an instant refresh, which Google treats as a
+// permanent redirect. They stay indexable (a noindex would drop the old URL instead of passing it on) but off the sitemap.
+for (const [slug, to] of Object.entries(merged)) {
+  mkdirSync(join(out, slug), { recursive: true });
+  writeFileSync(
+    join(out, slug, 'index.html'),
+    `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Page moved | ${site.name}</title>
+<meta http-equiv="refresh" content="0;url=${base}${to}">
+${siteUrl ? `<link rel="canonical" href="${siteUrl}${to.split('#')[0]}">` : ''}${preview ? '\n<meta name="robots" content="noindex">' : ''}
+</head>
+<body><p>This page moved. <a href="${base}${to}">Continue</a></p></body>
+</html>
+`,
+  );
+  console.log(`  → /${slug}/ to ${to}`);
+}
+
 writeFileSync(
   join(out, 'site.webmanifest'),
   JSON.stringify(
@@ -64,11 +86,11 @@ writeFileSync(
 );
 
 if (siteUrl) {
-  const today = new Date().toISOString().slice(0, 10);
+  // No <lastmod>: stamping the build date on every page tells Google everything changed on each deploy.
   const urls = list
     .filter((p) => p.sitemap !== false && !p.noindex)
     .map(
-      (p) => `  <url><loc>${siteUrl}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority || '0.7'}</priority></url>`,
+      (p) => `  <url><loc>${siteUrl}${p.path}</loc><priority>${p.priority || '0.7'}</priority></url>`,
     )
     .join('\n');
   writeFileSync(

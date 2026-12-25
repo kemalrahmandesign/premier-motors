@@ -2,7 +2,7 @@
 import * as X from './templates/components.mjs';
 import { esc, icon, ctaBand } from './templates/layout.mjs';
 import * as S from './schema.mjs';
-import { faq as FAQ, bodyWork as BW } from './data/content.mjs';
+import { faq as FAQ, bodyTopics, electricalTopic } from './data/content.mjs';
 import { servicePages, pageLinks } from './data/servicePages.mjs';
 
 export const related = (slugs, title = 'Related services') => `<section class="section section--tight related-sec">
@@ -17,35 +17,8 @@ export const related = (slugs, title = 'Related services') => `<section class="s
   </div>
 </section>`;
 
-// Homepage index of every service page. Anchor text uses the words people actually search.
-const INDEX = [
-  ['Car repair', [
-    ['/auto-repair/', 'Car & auto repair'], ['/brake-repair/', 'Brake repair & brake service'], ['/check-engine-light/', 'Free check engine light diagnosis'],
-    ['/engine-repair/', 'Engine repair'], ['/transmission-repair/', 'Transmission & clutch repair'], ['/suspension-steering/', 'Suspension, steering & shocks'],
-    ['/car-battery-electrical/', 'Battery, alternator & starter'], ['/radiator-cooling-system/', 'Radiator & overheating'], ['/ac-repair/', 'Car A/C repair & recharge'],
-    ['/exhaust-muffler/', 'Muffler & exhaust'], ['/emissions-repair/', 'Emissions repair (VEIP)'],
-  ]],
-  ['Body shop', [
-    ['/body-shop/', 'Auto body & collision repair'], ['/auto-painting/', 'Auto painting & paint repair'], ['/dent-repair/', 'Dent & scratch repair'],
-    ['/windshield-glass/', 'Windshield & auto glass'], ['/body-shop/', 'Insurance claim repairs'],
-  ]],
-  ['Maintenance & more', [
-    ['/brake-repair/', 'Brake special: save $50 per axle'],
-    ['/oil-change/', 'Oil change'], ['/car-maintenance/', 'Maintenance & tune-ups'], ['/maryland-state-inspection/', 'MD state inspection'],
-    ['/tires/', 'Tires & wheel alignment'], ['/carmax-maxcare/', 'CarMax MaxCare warranty repairs'], ['/fleet-service/', 'Fleet & work van service'],
-  ]],
-];
-const serviceIndex = () => `<section class="section section--tight svc-index">
-  <div class="wrap">
-    ${X.sectionHead({ eyebrow: 'Every service, one shop', title: 'Your Rockville mechanic, auto shop and body shop.', accent: 'body shop', text: 'Whether you call it a mechanic, a garage, an auto shop or a body shop, Premier Motors handles car repair, collision repair and maintenance for Rockville, Gaithersburg, North Bethesda and Potomac drivers, all under one roof.' })}
-    <div class="svc-index-grid">${INDEX.map(([t, links]) => `
-      <div class="svc-index-col" data-reveal><h3>${t}</h3><ul>${links.map(([h, l]) => `<li><a href="${h}">${l}${icon('arrow-right')}</a></li>`).join('')}</ul></div>`).join('')}
-    </div>
-  </div>
-</section>`;
-
 function servicePage(site, biz, p) {
-  const parent = p.group === 'body' ? ['/body-shop/', 'Body Shop'] : p.group === 'insurance' ? null : ['/auto-repair/', 'Repair Services'];
+  const parent = p.group === 'insurance' ? null : ['/auto-repair/', 'Repair Services'];
   const crumbs = [['/', 'Home'], ...(parent ? [parent] : []), ['', p.label]];
   const spc = p.special && site.specials.find((x) => x.id === p.special);
   const side =
@@ -90,9 +63,8 @@ function servicePage(site, biz, p) {
     priority: p.group === 'insurance' ? '0.9' : '0.8',
     schema: [
       biz,
-      S.service(site, { name: p.service.name, serviceType: p.service.serviceType, alt: p.service.alt, description: p.lede, path: `/${p.slug}/` }),
+      S.service(site, { name: p.service.name, serviceType: p.service.serviceType, description: p.lede, path: `/${p.slug}/` }),
       S.breadcrumbs(site, crumbs.map(([href, name], i) => [i === crumbs.length - 1 ? `/${p.slug}/` : href, name])),
-      S.faqPage(p.faq),
     ],
     body: [
       X.pageHero({
@@ -100,11 +72,12 @@ function servicePage(site, biz, p) {
         kicker: p.kicker,
         h1: p.h1,
         lede: p.lede,
-        actions: apptBtn(p.group === 'body' ? 'Get a free estimate' : 'Request an appointment', p.formService) + callBtn(site),
+        actions: apptBtn('Request an appointment', p.formService) + callBtn(site),
         side,
       }),
       blocks,
       signs,
+      p.topics ? X.topics(p.topics) : '',
       X.faq(p.faq, `${p.label} questions.`),
       related(p.related),
       ctaBand(site),
@@ -134,7 +107,10 @@ const prose = (blocks) => `<section class="section section--tight prose-sec">
 
 export default function pages(site) {
   const biz = S.business(site);
-  const insFaq = pick('Do you work with my insurance', 'Do you accept CarMax', 'Do you give free', 'What warranty');
+  const insFaq = [
+    ...pick('Do you work with my insurance', 'Do you accept CarMax', 'Do you give free', 'What warranty'),
+    ['Can a cracked windshield fail inspection?', 'It can. If you’re getting a Maryland State Safety Inspection, we can look at your glass at the same time.'],
+  ];
 
   return [
     // ---------------------------------------------------------------- Home
@@ -146,7 +122,7 @@ export default function pages(site) {
         'Car repair & body shop in Rockville, MD since 2003. Brake special, free check engine diagnosis, MD inspections, CarMax MaxCare. Call (301) 340-2130.',
       alternates: [['en', '/'], ['es', '/es/'], ['x-default', '/']],
       priority: '1.0',
-      schema: [biz, S.website(site), S.faqPage()],
+      schema: [biz, S.website(site)],
       body: [
         X.hero(site),
         X.stats(),
@@ -159,7 +135,6 @@ export default function pages(site) {
         X.about(site),
         X.fleet(site),
         X.faq(),
-        serviceIndex(),
         X.areas(site),
         X.contact(site),
         ctaBand(site),
@@ -178,25 +153,23 @@ export default function pages(site) {
         biz,
         S.service(site, {
           name: 'Body Shop & Collision Repair',
-            alt: ['Auto body shop', 'Collision repair', 'Collision center', 'Car body repair', 'Fender bender repair', 'Bumper repair', 'Insurance claim repair', 'Hojalatería y pintura'],
           serviceType: 'Auto body and collision repair',
           description: 'Body work and collision repair, dent repair, auto painting, and windshield and glass replacement. All insurance companies accepted.',
           path: '/body-shop/',
         }),
         S.breadcrumbs(site, [['/', 'Home'], ['/body-shop/', 'Body Shop']]),
-        S.faqPage(insFaq),
       ],
       body: [
         X.pageHero({
           crumbs: [['/', 'Home'], ['', 'Body Shop']],
-          kicker: 'Body shop · Rockville, MD',
+          kicker: 'Body shop',
           h1: 'Auto Body Shop &amp; Collision Repair in Rockville, MD',
           lede: 'Collision repair, dent repair, auto painting and glass, done right under the same roof as our mechanical shop. We work with all insurance companies and accept all CarMax MaxCare coverage.',
           actions: apptBtn('Get a free estimate', 'Body work / collision|Insurance claim') + callBtn(site),
           side: `<div class="ins-stack">${X.insuranceCards(site)}</div>`,
         }),
         X.photoBand('bodySign', 'Our body shop on Howard Ave, Rockville'),
-        prose(BW.map((b) => ({ icon: b.icon, title: b.title, paras: [b.text] }))),
+        X.topics(bodyTopics),
         `<section class="section steps-sec light">
   <div class="wrap">
     ${X.sectionHead({ eyebrow: 'How it works', title: 'From damage to done.', light: true, center: true })}
@@ -208,7 +181,7 @@ export default function pages(site) {
   </div>
 </section>`,
         X.faq(insFaq, 'Body shop &amp; insurance questions.'),
-        related(['auto-painting', 'dent-repair', 'windshield-glass', 'carmax-maxcare', 'auto-repair'], 'More body shop services'),
+        related(['carmax-maxcare', 'auto-repair', 'maryland-state-inspection', 'fleet-service']),
         ctaBand(site),
       ].join('\n\n'),
     },
@@ -217,7 +190,7 @@ export default function pages(site) {
     {
       path: '/auto-repair/',
       out: 'auto-repair/index.html',
-      title: 'Car & Auto Repair in Rockville, MD | Premier Motors',
+      title: 'Auto Repair in Rockville, MD | Premier Motors',
       description:
         'Car repair in Rockville, MD: brakes, check engine light, engine, transmission, A/C, tires and maintenance. Free estimates. Call (301) 340-2130.',
       priority: '0.9',
@@ -225,7 +198,6 @@ export default function pages(site) {
         biz,
         S.service(site, {
           name: 'Auto Repair',
-            alt: ['Car repair', 'Auto mechanic', 'Mechanic', 'Auto shop', 'Car repair shop', 'Auto service', 'Car service', 'Garage', 'Taller mecánico'],
           serviceType: 'Automotive repair and maintenance',
           description: 'Maintenance, brakes, suspension and steering, tires, engine diagnostics and repair, electrical, transmission, drivetrain, exhaust, emissions repair, heating and A/C, and towing.',
           path: '/auto-repair/',
@@ -235,9 +207,9 @@ export default function pages(site) {
       body: [
         X.pageHero({
           crumbs: [['/', 'Home'], ['', 'Auto Repair']],
-          kicker: 'Mechanical repair · Rockville, MD',
-          h1: 'Car & Auto Repair in Rockville, MD',
-          lede: 'Looking for an honest car repair shop in Rockville? From oil changes and brakes to check engine lights, engine work and transmissions, our mechanics handle it all. Free estimates and same-day service on most common jobs.',
+          kicker: 'Mechanical repair',
+          h1: 'Auto Repair in Rockville, MD',
+          lede: 'From oil changes and brakes to check engine lights, engine work and transmissions, our mechanics handle it all. Free estimates and same-day service on most common jobs.',
           actions: apptBtn() + callBtn(site),
           side: `<div class="mini-stats">
             <div><b>30+</b><span>Years of auto repair experience</span></div>
@@ -248,10 +220,10 @@ export default function pages(site) {
         }),
         X.photoBand('board', 'Scheduled service, diagnostics, A/C and oil changes'),
         X.services({ full: true }),
+        X.topics([electricalTopic]),
         X.vehicles(),
-        X.why(),
         X.faq(pick('Do I need', 'How long', 'What parts', 'What vehicles', 'Do you offer towing', 'What warranty')),
-        related(['brake-repair', 'check-engine-light', 'engine-repair', 'transmission-repair', 'suspension-steering', 'car-battery-electrical', 'radiator-cooling-system', 'exhaust-muffler', 'emissions-repair', 'ac-repair', 'tires', 'car-maintenance', 'oil-change', 'maryland-state-inspection', 'fleet-service', 'carmax-maxcare'], 'Repair services'),
+        related(['brake-repair', 'check-engine-light', 'engine-repair', 'transmission-repair', 'ac-repair', 'tires', 'oil-change', 'maryland-state-inspection', 'fleet-service', 'carmax-maxcare'], 'Repair services'),
         ctaBand(site),
       ].join('\n\n'),
     },
@@ -275,14 +247,12 @@ export default function pages(site) {
           biz,
           S.service(site, {
             name: 'Maryland State Safety Inspection',
-            alt: ['MD state inspection', 'Maryland safety inspection', 'State inspection', 'Maryland inspection station'],
             serviceType: 'Vehicle safety inspection',
             description: 'Maryland State Safety Inspection with in-house repairs if your vehicle needs work to pass.',
             path: '/maryland-state-inspection/',
             offer: sp,
           }),
           S.breadcrumbs(site, [['/', 'Home'], ['/maryland-state-inspection/', 'Maryland State Inspection']]),
-          S.faqPage(f),
         ],
         body: [
           X.pageHero({
@@ -299,7 +269,7 @@ export default function pages(site) {
             { icon: 'engine', title: 'Emissions repair (VEIP)', paras: ['Emissions testing (VEIP) is a separate program. If your vehicle needs emissions repair to pass VEIP, we can help with that too.'] },
           ]),
           X.faq(f, 'State inspection questions.'),
-          related(['brake-repair', 'tires', 'windshield-glass', 'check-engine-light']),
+          related(['brake-repair', 'tires', 'body-shop', 'check-engine-light']),
           ctaBand(site),
         ].join('\n\n'),
       };

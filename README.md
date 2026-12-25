@@ -13,14 +13,17 @@ Auto repair and body shop in Rockville, MD. Static site with no dependencies, bu
 | `/body-shop/` | "body shop Rockville", "collision repair Rockville" |
 | `/auto-repair/` | "auto repair Rockville", plus the full service list |
 | `/maryland-state-inspection/` | "MD state inspection Rockville" ($99.95 special) |
-| `/oil-change/` | "oil change Rockville" ($49.99 special) |
-| `/es/` | Spanish page ("taller mecánico Rockville", "se habla español") |
-| `/carmax-maxcare/` | "CarMax MaxCare repair shop Rockville / near me" |
-| `/brake-repair/` `/check-engine-light/` `/engine-repair/` `/transmission-repair/` `/ac-repair/` `/tires/` `/fleet-service/` | Mechanical service searches |
-| `/auto-painting/` `/dent-repair/` `/windshield-glass/` | Body shop service searches |
+| `/oil-change/` | Oil changes, scheduled maintenance, tune-ups |
+| `/es/` | Spanish page |
+| `/carmax-maxcare/` | CarMax MaxCare repairs |
+| `/brake-repair/` | Brakes ($50 per axle special) |
+| `/check-engine-light/` | Free diagnosis, emissions (VEIP) repair, exhaust |
+| `/engine-repair/` | Engine and cooling system |
+| `/transmission-repair/` `/ac-repair/` `/fleet-service/` | Transmission, A/C and heat, fleet |
+| `/tires/` | Tires, alignment, suspension and steering |
 | `/review/` | Short link for review cards; forwards to `googleReviewUrl` (noindex) |
 
-Service landing pages are data-driven: edit `src/data/servicePages.mjs`. The off-site plan (Google Business Profile, reviews, citations) is in [`docs/GOOGLE-GROWTH-PLAN.md`](docs/GOOGLE-GROWTH-PLAN.md).
+Service pages are data-driven: edit `src/data/servicePages.mjs`. Nine thin pages were merged into these in December 2026; the `merged` map in that file redirects their old URLs. Add related work as a `topics` section on an existing page, not as a new page. The off-site plan (Google Business Profile, reviews, citations) is in [`docs/GOOGLE-GROWTH-PLAN.md`](docs/GOOGLE-GROWTH-PLAN.md).
 
 ## Editing
 
@@ -85,7 +88,7 @@ The website is one piece. For a local shop, **Google Business Profile (GBP) is w
 ## SEO already built in
 
 - Unique title, description and H1 per page, targeted at the main local searches
-- JSON-LD: `AutoRepair` + `AutoBodyShop` (address, hours, phone, Spanish language, area served, founded 2003, specials as Offers), `FAQPage`, `Service`, `BreadcrumbList`, `WebSite`. Ratings and price ranges are left out on purpose, per the brief.
+- JSON-LD: `AutoRepair` + `AutoBodyShop` (address, hours, phone, Spanish language, area served, founded 2003, specials as Offers), `Service`, `BreadcrumbList`, `WebSite`. Ratings and price ranges are left out on purpose, per the brief.
 - `hreflang` pairing for English and Spanish, OG/Twitter share image, favicon set, web manifest, robots.txt, sitemap
 - Click-to-call on every phone number, plus a sticky mobile Call / Request bar
 - Fast to load: one CSS file, one small JS file, no frameworks, lazy-loaded map

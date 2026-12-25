@@ -153,9 +153,9 @@ Look up any old listings under a previous phone number or address and fix or rem
 - [ ] Check GBP Insights: calls, direction requests, searches
 
 ## What's already done on the website
-- Landing pages built around the searches people make: CarMax MaxCare, body shop, auto painting, dent repair, windshield & glass, auto repair, brakes, check engine light, engine, transmission, A/C, tires & alignment, MD inspection, oil change, fleet, Spanish
+- One page per main service: CarMax MaxCare, body shop (collision, dents, paint, glass), auto repair, brakes, check engine light and emissions, engine and cooling, transmission, A/C, tires and suspension, MD inspection, oil change and maintenance, fleet, plus Spanish. Don't add pages for other wordings of the same service
 - CarMax MaxCare in the top bar, header menu, hero, insurance section, footer, form dropdown, structured data and llms.txt
-- Structured data: AutoRepair + AutoBodyShop (address, hours, phone, Spanish, area served, specials, services incl. CarMax MaxCare and insurance claims), Service, FAQ and Breadcrumb data on every page
+- Structured data: AutoRepair + AutoBodyShop (address, hours, phone, Spanish, area served, specials, services incl. CarMax MaxCare and insurance claims), plus Service and Breadcrumb data on the service pages
 - Internal links between related services, a sitemap, `llms.txt` for AI assistants, and the `/review/` short link
 - Click-to-call everywhere, a sticky mobile call bar, and a fast-loading site with no frameworks
 
